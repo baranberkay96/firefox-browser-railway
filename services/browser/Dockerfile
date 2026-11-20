@@ -40,7 +40,8 @@ ENV PUID=1000 \
     PORT=3000
 
 # Runtime libraries Mozilla's Linux build needs beyond the base image.
-# The ldd check fails the build if any library of Firefox is missing.
+# The ldd check (with Firefox's own directory on the library path, as at
+# run time) fails the build if a system library Firefox needs is missing.
 RUN set -eux; \
   apt-get update; \
   DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -51,7 +52,7 @@ RUN set -eux; \
   echo "${FIREFOX_SHA256}  /tmp/firefox.tar.xz" | sha256sum -c -; \
   tar -xJf /tmp/firefox.tar.xz -C /opt; \
   rm -f /tmp/firefox.tar.xz; \
-  missing="$(find /opt/firefox -maxdepth 1 -name '*.so' -exec ldd {} + 2> /dev/null | grep 'not found' | sort -u || true)"; \
+  missing="$(find /opt/firefox -maxdepth 1 -name '*.so' -exec env LD_LIBRARY_PATH=/opt/firefox ldd {} + 2> /dev/null | grep 'not found' | sort -u || true)"; \
   if [ -n "$missing" ]; then echo "missing libraries: $missing" >&2; exit 1; fi; \
   ln -sf /opt/firefox/firefox /usr/bin/firefox; \
   install -D -m 0644 /opt/firefox/browser/chrome/icons/default/default48.png \
