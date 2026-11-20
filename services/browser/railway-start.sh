@@ -48,6 +48,7 @@ readonly DEFAULT_SHM_SIZE="1G"
 readonly FIREFOX_PROFILE_ROOTS=("${CONFIG_DIR}/.mozilla/firefox" "${CONFIG_DIR}/.config/mozilla/firefox")
 readonly SVSCAN_START_TRIES=100
 readonly STOP_TIMEOUT_MS=10000
+readonly FIREFOX_START_WAIT_S=120
 
 case ":${PATH}:" in
   *:/command:*) ;;
@@ -268,6 +269,21 @@ run_stage2_hook() {
   fi
 }
 
+# Logs once whether the desktop session really started Firefox, so a broken
+# browser shows up in the deploy log and not only as a black stream.
+report_firefox() {
+  local waited pid
+  for (( waited = 0; waited < FIREFOX_START_WAIT_S; waited += 5 )); do
+    pid="$(pgrep -o -x 'firefox|firefox-bin' 2> /dev/null || true)"
+    if [[ -n "$pid" ]]; then
+      log "Firefox is running (pid ${pid})."
+      return 0
+    fi
+    sleep 5
+  done
+  log "WARNING: Firefox did not start within ${FIREFOX_START_WAIT_S} s. Right-click the screen and choose Firefox, or see the svc-de lines above."
+}
+
 # Runs in the background so SIGTERM is handled at once, even while init
 # steps or docker mods are still running.
 stage2() {
@@ -294,6 +310,7 @@ stage2() {
   fi
   # Detached, so a slow package mirror never blocks an orderly shutdown.
   nice -n 10 /usr/local/bin/railway-pkg-restore &
+  report_firefox &
 }
 
 # shellcheck disable=SC2329 # called from the signal trap
