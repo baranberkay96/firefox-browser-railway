@@ -31,7 +31,7 @@ Variables: `PASSWORD` (`secret(32)`), `CUSTOM_USER` (`firefox`), `PORT` (3000), 
 
 | Service | Idle RAM | Typical RAM | CPU |
 |---|---|---|---|
-| Browser | RAM_IDLE | 1–2 GB with several tabs | 0.1 vCPU idle, 1–2 vCPU while streaming video |
+| Browser | 0.65 GB (measured, Firefox open, no viewer) | 1–2 GB with several tabs | 0.1 vCPU idle, 1–2 vCPU while streaming video |
 
 Estimated cost: about $5–15/month for occasional use, more for many hours of streaming per day. Minimum plan: Hobby (Trial's 1 GB per service is tight with more than a few tabs).
 

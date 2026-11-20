@@ -33,7 +33,7 @@ A browser in a tab needs a display session, a streaming server, a login in front
 |---|---|---|---|
 | Browser | Firefox in a labwc Wayland session, D-Bus, audio, Selkies (loopback only), nginx (login, `/healthz`), all supervised by s6 | `/config` | 3000 (public HTTPS domain) |
 
-**Plan:** RAM_PLACEHOLDER
+**Plan:** Hobby or higher is recommended. Measured on Railway: about 0.65 GB RAM with Firefox open and nobody connected, 1–2 GB while browsing with several tabs, near-zero CPU at idle. Trial's 1 GB per service fits only a few light tabs; Railway restarts the service when it runs out of memory. Image: about 1 GB compressed.
 
 **First login**
 
