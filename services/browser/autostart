@@ -1,0 +1,5 @@
+#!/bin/bash
+# Started by the base image's desktop session (X11 and Wayland). FIREFOX_CLI
+# holds an optional start page and/or Firefox flags.
+# shellcheck disable=SC2086 # FIREFOX_CLI is split into words on purpose
+exec /usr/bin/firefox ${FIREFOX_CLI}

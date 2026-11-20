@@ -1,0 +1,93 @@
+{
+  "name": "Firefox 160 Cloud Browser in Your Browser",
+  "description": "Mozilla Firefox streamed to a browser tab, with a login and saved profile.",
+  "category": "Other",
+  "tags": [
+    "firefox",
+    "browser",
+    "cloud-browser",
+    "remote-browser",
+    "selkies",
+    "linux",
+    "web-browser"
+  ],
+  "image": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/firefox.svg",
+  "upstream": {
+    "firefox": "160.0.1 (Mozilla release tarball, linux-x86_64 en-US)",
+    "firefox_sha256": "844d8a77aa4672a08ded949b6206f84d91bb82f6637c090fd58c3126e9d44119",
+    "base": "ghcr.io/linuxserver/baseimage-selkies:debiantrixie-60ce2ea6-ls152@sha256:8ec2ec5f81bc444643838fe3eea79f0e2ba09f6afff4b6f5b39f3e7cc05efcd1",
+    "repo": "linuxserver/docker-baseimage-selkies",
+    "checked": "2026-11-20"
+  },
+  "services": {
+    "Browser": {
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/firefox.svg",
+      "source": {
+        "repo": "baranberkay96/firefox-browser-railway",
+        "rootDirectory": "/services/browser"
+      },
+      "startCommand": null,
+      "preDeployCommand": null,
+      "healthcheckPath": "/healthz",
+      "healthcheckTimeout": 600,
+      "restartPolicyType": "ON_FAILURE",
+      "restartPolicyMaxRetries": 10,
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "publicDomain": true,
+      "targetPort": 3000,
+      "tcpProxy": null,
+      "volume": {
+        "mountPath": "/config"
+      },
+      "variables": {
+        "PASSWORD": {
+          "defaultValue": "${{secret(32)}}",
+          "description": "Browser login password, generated at deploy (copy it from this variable). Min 8 chars, 12+ recommended. Without a valid one the login stays locked.",
+          "required": false
+        },
+        "CUSTOM_USER": {
+          "defaultValue": "firefox",
+          "description": "Browser login name (letters, digits, . _ @ -). Invalid names fall back to 'firefox'.",
+          "required": false
+        },
+        "PORT": {
+          "defaultValue": "3000",
+          "description": "Port of the web server (nginx). The public domain and the healthcheck use it. 3001 and 8082 are used internally.",
+          "required": false
+        },
+        "TZ": {
+          "defaultValue": "Etc/UTC",
+          "description": "Time zone that web pages see, e.g. Europe/Istanbul.",
+          "required": false
+        },
+        "TITLE": {
+          "defaultValue": "Firefox",
+          "description": "Browser tab title of the streaming page.",
+          "required": false
+        },
+        "FIREFOX_CLI": {
+          "defaultValue": "",
+          "description": "Optional. Start page and/or Firefox flags, space-separated, e.g. 'https://example.com'. Applied after a redeploy.",
+          "required": false
+        },
+        "RAILWAY_SHM_SIZE_BYTES": {
+          "defaultValue": "1073741824",
+          "description": "Shared memory (/dev/shm) for Firefox: 1 GiB. Railway's default is 64 MB, which crashes tabs on heavy pages.",
+          "required": false
+        },
+        "APT_PACKAGES": {
+          "defaultValue": "",
+          "description": "Optional. Debian packages (space-separated) reinstalled in the background after every redeploy, e.g. 'fonts-noto-cjk'.",
+          "required": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "15",
+          "description": "Seconds between stop signal and kill on redeploy, so Firefox can save its profile and shut down cleanly.",
+          "required": false
+        }
+      }
+    }
+  },
+  "buckets": []
+}
