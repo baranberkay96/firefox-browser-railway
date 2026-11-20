@@ -1,5 +1,7 @@
 # Deploy and Host Firefox Cloud Browser with Railway
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/firefox-160-cloud-browser-in-your-browse?referralCode=20H68q)
+
 Mozilla Firefox running on Railway and streamed into a tab of your own browser. It opens behind a generated password, and the Firefox profile (bookmarks, history, add-ons, saved logins, downloads) lives on a persistent volume, so it survives redeploys. The browser is Mozilla's own release build, unmodified.
 
 ## About Hosting Firefox Cloud Browser
