@@ -1,5 +1,5 @@
 {
-  "name": "Firefox 160 Cloud Browser in Your Browser",
+  "name": "Firefox Cloud Browser in Your Browser",
   "description": "Mozilla Firefox streamed to a browser tab, with a login and saved profile.",
   "category": "Other",
   "tags": [
@@ -89,5 +89,6 @@
       }
     }
   },
-  "buckets": []
+  "buckets": [],
+  "idSeed": "Firefox 160 Cloud Browser in Your Browser"
 }

@@ -1,4 +1,4 @@
-# TEMPLATE: Firefox 160 Cloud Browser in Your Browser
+# TEMPLATE: Firefox Cloud Browser in Your Browser
 
 Composer spec. `template.json` is the machine-readable copy.
 
